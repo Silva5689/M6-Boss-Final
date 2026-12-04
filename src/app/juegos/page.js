@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default async function JuegosPage() {
     const res = await fetch(
         "https://www.cheapshark.com/api/1.0/deals?storeID=1&pageSize=12"
@@ -15,7 +17,9 @@ export default async function JuegosPage() {
 
             {juegos.map(juego => (
                 <div key={juego.dealID}>
-                    <h2>{juego.title}</h2>
+                    <Link href={`/juegos/${juego.dealID}`}>
+                        {juego.title}
+                    </Link>
                     <p>Precio: {juego.salePrice} $</p>
                 </div>
             ))}
