@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 export default async function JuegosPage() {
+    
     const res = await fetch(
-        "https://www.cheapshark.com/api/1.0/deals?storeID=1&pageSize=12"
+        "https://www.cheapshark.com/api/1.0/deals?storeID=1&pageSize=12",
+        { cache: "no-store" }
     );
 
     if (!res.ok) {
@@ -13,16 +15,34 @@ export default async function JuegosPage() {
 
     return (
         <div>
-            <h1>Catálogo de videojuegos</h1>
+            <h1 className="text-3xl font-bold mb-6">
+                Catálogo de videojuegos
+            </h1>
 
-            {juegos.map(juego => (
-                <div key={juego.dealID}>
-                    <Link href={`/juegos/${juego.dealID}`}>
-                        {juego.title}
-                    </Link>
-                    <p>Precio: {juego.salePrice} $</p>
-                </div>
-            ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {juegos.map(juego => (
+                    <div
+                        key={juego.dealID}
+                        className="bg-superficie p-6 rounded-xl"
+                    >
+                        <h2 className="text-xl font-bold">
+                            {juego.title}
+                        </h2>
+
+                        <p className="text-oferta text-2xl font-bold mt-4">
+                            {juego.salePrice} $
+                        </p>
+
+                        <Link
+                            href={`/juegos/${juego.dealID}`}
+                            className="inline-block mt-4 bg-primario
+                            text-fondo px-4 py-2 rounded-lg"
+                        >
+                            Ver oferta
+                        </Link>
+                    </div>
+                ))}
+            </div>
         </div>
     );
 }

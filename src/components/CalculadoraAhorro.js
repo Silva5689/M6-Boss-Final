@@ -39,39 +39,56 @@ export default function CalculadoraAhorro({ precioOriginal, precioActual }) {
     }
 
     return (
-        <div className="p-4">
-            <h2>Calculadora de ahorro</h2>
+        <div className="mt-8 border-t border-secundario pt-6">
+            <h2 className="text-xl font-bold mb-4">
+                Calculadora de ahorro
+            </h2>
 
-            <form onSubmit={handleSubmit(calcular)} noValidate>
-                <label htmlFor="presupuesto">Tu presupuesto ($)</label>
+            <form
+                onSubmit={handleSubmit(calcular)}
+                noValidate
+                className="flex flex-col gap-4"
+            >
+                <label htmlFor="presupuesto">
+                    Tu presupuesto ($)
+                </label>
 
                 <input
                     id="presupuesto"
                     type="number"
                     step="0.01"
-                    className="border p-2"
+                    className="bg-fondo border border-secundario p-3 rounded-lg"
                     {...register("presupuesto", { valueAsNumber: true })}
                 />
 
                 {errors.presupuesto && (
-                    <p>Introduce un presupuesto mayor que 0.</p>
+                    <p className="text-red-400">
+                        Introduce un presupuesto mayor que 0.
+                    </p>
                 )}
 
                 <button
-                    className="border p-2"
+                    className="bg-primario text-fondo font-bold p-3 rounded-lg
+                    disabled:opacity-50 cursor-pointer"
                     disabled={mutation.isPending}
                 >
                     {mutation.isPending ? "Calculando..." : "Calcular"}
                 </button>
             </form>
 
-            {mutation.isError && <p>Error al calcular</p>}
+            {mutation.isError && (
+                <p className="text-red-400 mt-4">
+                    Error al calcular
+                </p>
+            )}
 
             {mutation.isSuccess && (
-                <div>
-                    <p>Ahorro: {mutation.data.ahorro.toFixed(2)} $</p>
+                <div className="bg-fondo p-4 rounded-lg mt-4">
+                    <p className="text-oferta text-xl font-bold">
+                        Ahorro: {mutation.data.ahorro.toFixed(2)} $
+                    </p>
 
-                    <p>
+                    <p className="mt-2">
                         {mutation.data.puedeComprar
                             ? "Puedes comprar este juego"
                             : "No tienes suficiente presupuesto"}
