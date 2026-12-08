@@ -7,11 +7,17 @@ export default async function JuegoPage({ params }) {
 
     const res = await fetch(
         `https://www.cheapshark.com/api/1.0/deals?id=${encodeURIComponent(slug)}`,
-        { cache: "no-store" }
+        {
+            cache: "no-store",
+            headers: {
+                "User-Agent": "GameVault/1.0",
+                "Accept": "application/json"
+            }
+        }
     );
 
     if (!res.ok) {
-        throw new Error("Error al obtener el juego");
+        throw new Error(`Error al obtener el juego: ${res.status}`);
     }
 
     const datos = await res.json();

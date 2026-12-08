@@ -1,14 +1,20 @@
 import Link from "next/link";
 
 export default async function JuegosPage() {
-    
+
     const res = await fetch(
         "https://www.cheapshark.com/api/1.0/deals?storeID=1&pageSize=12",
-        { cache: "no-store" }
+        {
+            cache: "no-store",
+            headers: {
+                "User-Agent": "GameVault/1.0",
+                "Accept": "application/json"
+            }
+        }
     );
 
     if (!res.ok) {
-        throw new Error("Error al obtener los juegos");
+        throw new Error(`Error al obtener los juegos: ${res.status}`);
     }
 
     const juegos = await res.json();
