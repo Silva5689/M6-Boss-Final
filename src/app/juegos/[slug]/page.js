@@ -16,6 +16,10 @@ export default async function JuegoPage({ params }) {
         }
     );
 
+    if (res.status === 404) {
+        notFound();
+    }
+
     if (!res.ok) {
         throw new Error(`Error al obtener el juego: ${res.status}`);
     }
@@ -32,6 +36,13 @@ export default async function JuegoPage({ params }) {
                 {juego.name}
             </h1>
 
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+            src={juego.thumb}
+            alt={juego.name}
+            className="w-full max-w-lg rounded-xl mb-6"
+        />
+
             <p className="text-secundario line-through">
                 Precio original: {juego.retailPrice} $
             </p>
@@ -39,6 +50,16 @@ export default async function JuegoPage({ params }) {
             <p className="text-oferta text-3xl font-bold mt-2">
                 {juego.salePrice} $
             </p>
+
+            <a
+                href={`https://www.cheapshark.com/redirect?dealID=${encodeURIComponent(slug)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-4 bg-primario text-fondo
+                font-bold px-6 py-3 rounded-lg"
+            >
+                Comprar videojuego
+            </a>
 
             <CalculadoraAhorro
                 precioOriginal={Number(juego.retailPrice)}

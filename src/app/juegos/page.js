@@ -29,23 +29,43 @@ export default async function JuegosPage() {
                 {juegos.map(juego => (
                     <div
                         key={juego.dealID}
-                        className="bg-superficie p-6 rounded-xl"
+                        className="bg-superficie rounded-xl overflow-hidden flex flex-col"
                     >
-                        <h2 className="text-xl font-bold">
-                            {juego.title}
-                        </h2>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={juego.thumb}
+                            alt={juego.title}
+                            className="w-full h-40 object-cover"
+                            loading="lazy"
+                        />
 
-                        <p className="text-oferta text-2xl font-bold mt-4">
-                            {juego.salePrice} $
-                        </p>
+                        <div className="p-6 flex flex-col flex-1">
+                            <h2 className="text-xl font-bold">
+                                {juego.title}
+                            </h2>
 
-                        <Link
-                            href={`/juegos/${juego.dealID}`}
-                            className="inline-block mt-4 bg-primario
-                            text-fondo px-4 py-2 rounded-lg"
-                        >
-                            Ver oferta
-                        </Link>
+                            <p className="text-secundario line-through mt-4">
+                                {juego.normalPrice} $
+                            </p>
+
+                            <div className="flex items-center gap-3">
+                                <p className="text-oferta text-2xl font-bold">
+                                    {juego.salePrice} $
+                                </p>
+
+                                <span className="bg-oferta text-fondo px-2 py-1 rounded font-bold">
+                                    -{Math.round(Number(juego.savings))}%
+                                </span>
+                            </div>
+
+                            <Link
+                                href={`/juegos/${juego.dealID}`}
+                                className="mt-4 bg-primario text-fondo text-center
+                                font-bold px-4 py-2 rounded-lg"
+                            >
+                                Ver oferta
+                            </Link>
+                        </div>
                     </div>
                 ))}
             </div>
