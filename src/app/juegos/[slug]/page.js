@@ -1,3 +1,5 @@
+import CalculadoraAhorro from "@/components/CalculadoraAhorro";
+
 export default async function JuegoPage({ params }) {
     const { slug } = await params;
 
@@ -17,6 +19,10 @@ export default async function JuegoPage({ params }) {
             <h1>{juego.name}</h1>
             <p>Precio original: {juego.retailPrice} $</p>
             <p>Precio actual: {juego.salePrice} $</p>
+            <CalculadoraAhorro
+                precioOriginal={Number(juego.retailPrice)}
+                precioActual={Number(juego.salePrice)}
+            />
         </div>
     );
 }
