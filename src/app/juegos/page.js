@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+export const metadata = {
+    title: "Catálogo | GameVault"
+};
+
 export default async function JuegosPage() {
 
     const res = await fetch(
@@ -18,6 +22,10 @@ export default async function JuegosPage() {
     }
 
     const juegos = await res.json();
+
+    if (!Array.isArray(juegos)) {
+        throw new Error("Formato de datos incorrecto");
+    }
 
     return (
         <div>

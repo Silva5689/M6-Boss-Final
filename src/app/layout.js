@@ -1,6 +1,11 @@
 import Link from "next/link";
 import "./globals.css";
 
+export const metadata = {
+    title: "GameVault",
+    description: "Ofertas de videojuegos"
+};
+
 export default function RootLayout({ children }) {
     return (
         <html lang="es">

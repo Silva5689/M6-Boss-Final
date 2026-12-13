@@ -46,6 +46,26 @@ Para comprobar el código podemos utilizar `npm run lint` y para generar la comp
 
 No es necesario utilizar JSON Server, ya que Next.js permite crear nuestra propia API dentro del proyecto.
 
+## Tests con Vitest
+
+He utilizado Vitest para comprobar el funcionamiento de los cálculos que realiza nuestra API.
+
+He separado las funciones `calcularAhorro` y `puedeComprar` en el archivo `src/lib/ahorro.js` y he creado el archivo `ahorro.test.js` en la misma carpeta.
+
+He realizado cinco pruebas:
+
+- Calcular el ahorro de un videojuego.
+- Calcular el ahorro cuando no existe descuento.
+- Comprobar si el presupuesto es suficiente.
+- Comprobar si el presupuesto es insuficiente.
+- Comprobar si el presupuesto coincide exactamente con el precio del videojuego.
+
+Para realizar estas comprobaciones he utilizado `describe`, `test`, `expect` y `toBe`.
+
+Los tests se ejecutan mediante `npm test`.
+
+**Resultado: 5 de 5 tests superados correctamente.**
+
 ## Uso de IA
 
 He utilizado ChatGPT como herramienta de apoyo durante el desarrollo de esta misión. Me ha ayudado a entender los conceptos nuevos de Next.js, organizar la estructura del proyecto, generar fragmentos de código y resolver errores.
