@@ -1,13 +1,11 @@
-import Providers from "@/components/Providers";
-
 export default function JuegosLayout({ children }) {
     return (
         <div className="p-4">
-            <h2 className="text-xl font-bold">GameVault - Juegos</h2>
+            <p className="text-xl font-bold mb-4">
+                GameVault - Juegos
+            </p>
 
-            <Providers>
-                {children}
-            </Providers>
+            {children}
         </div>
     );
 }

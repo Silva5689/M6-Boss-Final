@@ -48,23 +48,35 @@ No es necesario utilizar JSON Server, ya que Next.js permite crear nuestra propi
 
 ## Tests con Vitest
 
-He utilizado Vitest para comprobar el funcionamiento de los cálculos que realiza nuestra API.
+He utilizado Vitest para comprobar el funcionamiento de los cálculos que realiza nuestra API y las validaciones del Route Handler.
 
 He separado las funciones `calcularAhorro` y `puedeComprar` en el archivo `src/lib/ahorro.js` y he creado el archivo `ahorro.test.js` en la misma carpeta.
 
-He realizado cinco pruebas:
+He realizado ocho pruebas sobre estas funciones:
 
 - Calcular el ahorro de un videojuego.
 - Calcular el ahorro cuando no existe descuento.
+- Calcular el ahorro con decimales.
+- Calcular el ahorro de un videojuego gratuito.
 - Comprobar si el presupuesto es suficiente.
 - Comprobar si el presupuesto es insuficiente.
 - Comprobar si el presupuesto coincide exactamente con el precio del videojuego.
+- Comprobar un presupuesto insuficiente con decimales.
 
-Para realizar estas comprobaciones he utilizado `describe`, `test`, `expect` y `toBe`.
+También he creado el archivo `src/app/api/ahorro/route.test.js` para comprobar el funcionamiento del Route Handler mediante seis pruebas adicionales:
+
+- Comprobar que devuelve un código 200 y los resultados correctos cuando los datos son válidos.
+- Comprobar que devuelve un código 400 si el presupuesto es negativo.
+- Comprobar que devuelve un código 400 si el presupuesto es cero.
+- Comprobar que devuelve un código 400 si el precio actual supera al original.
+- Comprobar que devuelve un código 400 si falta el presupuesto.
+- Comprobar que devuelve un código 400 si el JSON es incorrecto.
+
+Para realizar estas comprobaciones he utilizado `describe`, `test`, `expect`, `toBe` y `toBeCloseTo`. Este último permite comparar números decimales teniendo en cuenta los problemas de precisión.
 
 Los tests se ejecutan mediante `npm test`.
 
-**Resultado: 5 de 5 tests superados correctamente.**
+**Resultado: 14 de 14 tests superados correctamente.**
 
 ## Uso de IA
 
@@ -128,7 +140,9 @@ He utilizado `useMutation` para realizar la petición POST desde la calculadora.
 
 Esto me permite gestionar los estados de carga, error y éxito sin necesidad de crear estados adicionales mediante `useState`.
 
-También he creado un componente `Providers` para configurar TanStack Query. Lo he colocado en el layout de juegos porque solamente necesito utilizarlo en esta sección de la aplicación.
+También he creado un componente `Providers` para configurar TanStack Query. Inicialmente lo había colocado en el layout de juegos, pero he decidido moverlo a la página de detalle para que solamente envuelva la calculadora de ahorro, ya que es el único componente que necesita utilizar TanStack Query.
+
+De esta forma evito cargar el Provider en el catálogo cuando no es necesario.
 
 ### Decisión 5: Gestionar los errores y la carga
 
@@ -138,6 +152,8 @@ También he utilizado `notFound()` para mostrar una interfaz diferente cuando se
 
 He colocado la comprobación del código 404 antes de comprobar `res.ok` para evitar que se trate como un error genérico.
 
+También he mejorado el diseño de las pantallas de carga, error y videojuegos no encontrados utilizando Tailwind CSS y los tokens de color del proyecto, para mantener un diseño coherente con el resto de la aplicación.
+
 ### Decisión 6: Sistema de diseño y responsive
 
 He reutilizado los conocimientos de la M5 para crear tokens de color mediante `@theme`.
@@ -145,3 +161,11 @@ He reutilizado los conocimientos de la M5 para crear tokens de color mediante `@
 El catálogo utiliza Grid con una columna en móvil, dos desde el breakpoint `md` y tres desde `lg`, siguiendo un diseño mobile-first.
 
 También he aprovechado las imágenes y los porcentajes de descuento que proporciona CheapShark para mejorar las tarjetas sin realizar peticiones adicionales a la API.
+
+### Decisión 7: Separar la lógica y realizar tests
+
+He decidido separar las funciones que calculan el ahorro y comprueban el presupuesto en un archivo independiente para poder comprobar su funcionamiento mediante Vitest.
+
+Además de comprobar estas funciones, he añadido pruebas sobre el Route Handler para verificar que las validaciones de Zod funcionan correctamente y que la API devuelve los códigos HTTP correspondientes.
+
+De esta forma puedo comprobar tanto los cálculos como las validaciones del servidor sin necesidad de iniciar la aplicación.

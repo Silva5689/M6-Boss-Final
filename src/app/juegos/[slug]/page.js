@@ -1,5 +1,6 @@
 import CalculadoraAhorro from "@/components/CalculadoraAhorro";
 import { notFound } from "next/navigation";
+import Providers from "@/components/Providers";
 
 
 export default async function JuegoPage({ params }) {
@@ -61,10 +62,12 @@ export default async function JuegoPage({ params }) {
                 Comprar videojuego
             </a>
 
-            <CalculadoraAhorro
-                precioOriginal={Number(juego.retailPrice)}
-                precioActual={Number(juego.salePrice)}
-            />
+            <Providers>
+                <CalculadoraAhorro
+                    precioOriginal={Number(juego.retailPrice)}
+                    precioActual={Number(juego.salePrice)}
+                />
+            </Providers>
         </div>
     );
 }

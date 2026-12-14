@@ -11,6 +11,14 @@ describe("Calcular ahorro", () => {
         expect(calcularAhorro(60, 60)).toBe(0);
     });
 
+    test("Calcula el ahorro con decimales", () => {
+        expect(calcularAhorro(19.99, 9.98)).toBeCloseTo(10.01);
+    });
+
+    test("Calcula el ahorro de un juego gratuito", () => {
+        expect(calcularAhorro(60, 0)).toBe(60);
+    });
+
 });
 
 describe("Puede comprar", () => {
@@ -25,6 +33,10 @@ describe("Puede comprar", () => {
 
     test("Presupuesto exacto", () => {
         expect(puedeComprar(40, 40)).toBe(true);
+    });
+
+    test("Presupuesto insuficiente con decimales", () => {
+        expect(puedeComprar(39.98, 39.99)).toBe(false);
     });
 
 });

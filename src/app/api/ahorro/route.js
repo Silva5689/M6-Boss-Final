@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { calcularAhorro, puedeComprar } from "@/lib/ahorro";
+import { calcularAhorro, puedeComprar } from "../../../lib/ahorro";
 
 const esquema = z.object({
     precioOriginal: z.number().nonnegative(),
